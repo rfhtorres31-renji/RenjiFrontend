@@ -1,4 +1,5 @@
-export interface RegisterRequest {
+export interface RegisterRequest 
+{
     firstname: string;
     lastname: string;
     email: string;
@@ -6,7 +7,14 @@ export interface RegisterRequest {
     password: string;
 }
 
-export interface LoginRequest {
+export interface LoginRequest 
+{
     email: string;
     password: string;
+}
+
+export interface Departments 
+{
+   Id: number;
+   Name: string;
 }

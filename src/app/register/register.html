@@ -19,11 +19,7 @@
           <div class="form-field">
             <select id="departmentOptions" name="myDropdown" class="deparment-dropdown" formControlName="departmentId">
                <option value="">Select Department</option>
-               <option value="1">IT</option>
-               <option value="2">HR</option>
-               <option value="3">Finance</option>
-               <option value="4">Operations</option>
-               <option value="5">Safety & Compliance</option>
+               <option *ngFor="let dept of departments" [ngValue]="dept.Id">{{dept.Name}}</option>
             </select>
           </div>
           <button>Sign up</button>

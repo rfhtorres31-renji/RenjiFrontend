@@ -22,7 +22,12 @@ export class HttpService {
       return this.http.post(this.apiURL + '/auth/register', userData, {headers, observe: 'response'}); // put observe: 'response' for full HTTP response
 
    }
-  
+   
+
+   getDepartments(): Observable<any>
+   {
+        return this.http.get(this.apiURL + '/auth/department');
+   }
 
    loginUser(userData: LoginRequest, rememberMe: boolean): Observable<any>{
       console.log(userData);

@@ -17,6 +17,7 @@ export class Register implements OnInit {
     // myForm is a Register Class Property, FormGroup is a type, ! is an assertion
     // this declaration means that the myForm property is of type FormGroup and it will be promised to be assign before using it
     myForm!: FormGroup;
+    departments!: string[]; 
 
     // All logic/declarations inside the constructor will run first after the component is created
     // FormBuilder Service is injected here in Register Component to be used for form creation
@@ -27,6 +28,7 @@ export class Register implements OnInit {
     }
 
     ngOnInit(): void {
+        this.spinner.show();
         this.myForm = this.fb.group({
             firstname: ['', Validators.required],
             lastname: ['', Validators.required],
@@ -34,7 +36,23 @@ export class Register implements OnInit {
             password: ['', Validators.required],
             departmentId: ['', Validators.required]
         });
-                    
+        
+        // Get Departments
+        this.httpService.getDepartments().subscribe(
+           {
+              next: (response)=>
+              {  
+                 this.departments = JSON.parse(JSON.stringify(response.details));
+                 console.log(response);
+                 this.spinner.hide();
+              },
+              error: (err)=>
+              {
+                 this.spinner.hide();
+              }
+           }
+        );
+        
     }
     
     
