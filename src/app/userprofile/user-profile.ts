@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { CommonModule} from '@angular/common';
 import { NewIncidentReportModal } from '../modals/new-incident-report-modal/new-incident-report-modal';
 import { NewActionPlanModal } from '../modals/new-action-plan-modal/new-action-plan-modal';
-import { NewReport } from '../interfaces/report';
+import { AccidentTypes, NewReport } from '../interfaces/report';
 import { NgxSpinnerService} from 'ngx-spinner';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { HttpService } from '../services/http.service';
@@ -21,6 +21,7 @@ import { ViewChild } from '@angular/core';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { ActionPlan } from '../interfaces/actionPlan';
 import { NavMenu } from '../shared/nav-menu/nav-menu';
+import { Observable } from 'rxjs';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 Chart.register(ArcElement, Tooltip, Legend, ChartDataLabels);
@@ -57,6 +58,7 @@ export class UserProfile implements OnInit {
   isSideMenuOpen = false;
   leaderboard: {Name:string; Count: number}[] = []; 
   topUsersByReports: {Name:string; Count: number}[] = [];
+  accidentTypes!: AccidentTypes[];
 
 
   @ViewChild(BaseChartDirective) chart?: BaseChartDirective; // This gives an access to the canvas bar chart on the HTML Template
@@ -166,6 +168,7 @@ public barChartOptions: ChartOptions<'bar'> = {
   
   ngOnInit(): void {
     this.loadData();
+    this.getAccidentTypes();
   }
    
 
@@ -257,7 +260,21 @@ public barChartOptions: ChartOptions<'bar'> = {
     this.showModal2 = false;
   }
   
-
+  getAccidentTypes(): void
+  {
+      this.reportsService.getAccidentTypes().subscribe(
+          {
+             next: (response) =>
+             {
+                this.accidentTypes = response.details;
+             },
+             error: (err) => 
+             {
+                console.error(err);
+             }
+          }
+      );
+  }
 
   reportSubmit(newReport:NewReport){
     this.spinner.show();

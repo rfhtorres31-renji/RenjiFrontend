@@ -4,6 +4,7 @@ import { FormGroup, Validators, FormBuilder, ReactiveFormsModule } from '@angula
 import { HttpService } from '../services/http.service';
 import { NgxSpinnerService, NgxSpinnerModule} from 'ngx-spinner';
 import { Router } from '@angular/router';
+import { Departments } from '../interfaces/auth';
 
 @Component({
     selector: 'app-register',
@@ -17,7 +18,7 @@ export class Register implements OnInit {
     // myForm is a Register Class Property, FormGroup is a type, ! is an assertion
     // this declaration means that the myForm property is of type FormGroup and it will be promised to be assign before using it
     myForm!: FormGroup;
-    departments!: string[]; 
+    departments!: Departments[]; 
 
     // All logic/declarations inside the constructor will run first after the component is created
     // FormBuilder Service is injected here in Register Component to be used for form creation
@@ -34,7 +35,7 @@ export class Register implements OnInit {
             lastname: ['', Validators.required],
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required],
-            departmentId: ['', Validators.required]
+            departmentId: [null, [Validators.required]]
         });
         
         // Get Departments
@@ -42,8 +43,7 @@ export class Register implements OnInit {
            {
               next: (response)=>
               {  
-                 this.departments = JSON.parse(JSON.stringify(response.details));
-                 console.log(response);
+                 this.departments = response.details;
                  this.spinner.hide();
               },
               error: (err)=>
@@ -62,7 +62,7 @@ export class Register implements OnInit {
             console.log('Form Values:', this.myForm.value);
             var regRequest = this.httpService.registerUser(this.myForm.value); // Observable 
             
-
+            
             regRequest.subscribe(
                 {
                   next: (response)=>{ 

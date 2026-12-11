@@ -1,7 +1,8 @@
 import { Injectable } from "@angular/core";
-import { HttpClient, HttpHeaders} from "@angular/common/http";
+import { HttpClient, HttpHeaders, HttpResponse} from "@angular/common/http";
 import { Observable } from "rxjs";
-
+import { AccidentTypes } from "../interfaces/report";
+import { ApiResponse } from "../interfaces/apiResponse";
 
 @Injectable({providedIn: 'root'})
 export class ReportsService {
@@ -27,6 +28,14 @@ export class ReportsService {
 
       return this.http.get(this.apiURL + '/reports/summaryreports-2', {headers, observe: 'response'}); 
    }
+
+    getAccidentTypes(): Observable<ApiResponse<AccidentTypes[]>>{
+       const headers = new HttpHeaders({
+            'Content-Type': 'application/json'
+        })
+
+      return this.http.get<ApiResponse<AccidentTypes[]>>(this.apiURL + '/reports/accident-types', {headers}); 
+   }  
 
 
 }

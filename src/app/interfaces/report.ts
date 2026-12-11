@@ -4,3 +4,9 @@ export interface NewReport {
     description: string,
     location: string
 }
+
+export interface AccidentTypes
+{
+    Id: number,
+    Name: string,
+}
