@@ -49,5 +49,7 @@ export class NavMenu {
     this.router.navigate(['actionplan-dashboard']);
   }
 
-
+  goToSOPMaintenance(): void {
+    this.router.navigate(['sop-maintenance']);
+  }
 }
