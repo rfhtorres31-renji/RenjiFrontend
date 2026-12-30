@@ -13,16 +13,13 @@ export class HttpService {
     
    constructor(private http: HttpClient) {}
 
-
    registerUser(userData: RegisterRequest): Observable<any> {
 
         const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         })
       return this.http.post(this.apiURL + '/auth/register', userData, {headers, observe: 'response'}); // put observe: 'response' for full HTTP response
-
    }
-   
 
    getDepartments(): Observable<any>
    {
