@@ -5,14 +5,15 @@ import { AgGridModule } from 'ag-grid-angular';
 import { NavMenu } from '../shared/nav-menu/nav-menu';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { SopService } from '../services/sop.service';
-import { formatDate, NgForOf } from '@angular/common';
+import { formatDate, } from '@angular/common';
 import { Router } from '@angular/router';
 import { NewSopModal } from '../modals/new-sop-modal/new-sop-modal';
 import { ButtonCellRendererComponent } from '../utils/button-cell-renderer-component/button-cell-renderer-component';
+import { SopEditButtonRenderer } from '../utils/sop-edit-button-renderer/sop-edit-button-renderer';
 
 @Component({
   selector: 'app-sopmaintenance',
-  imports: [NavMenu, NgxSpinnerModule, AgGridModule, NewSopModal, NgForOf],
+  imports: [NavMenu, NgxSpinnerModule, AgGridModule, NewSopModal, ],
   templateUrl: './sopmaintenance.html',
   styleUrl: './sopmaintenance.css'
 })
@@ -22,10 +23,6 @@ export class SOPMaintenance implements OnInit
     userFullName: string = "";
     showSOPModal: boolean = false;
     sopDetail: any;
-    contextMenuVisible = false;
-    contextMenuX = 0;
-    contextMenuY = 0;
-    contextMenuOptions: string[] = ['Edit', 'Add Steps', 'Delete'];
 
            // ======================= SOP Maintenance Grid ================================= // 
            columnDefs = [
@@ -62,8 +59,13 @@ export class SOPMaintenance implements OnInit
                 sortable: true, 
                 filter: true 
               },
-              // {headerName: 'Action', 
-              // cellRenderer: 'buttonCellRenderer'}
+              {
+                headerName: 'Actions',
+                cellRenderer: 'sopEditButtonRenderer',
+                sortable: false,
+                filter: false,
+                width: 110
+              }
            ]
            
             defaultColDef = {
@@ -76,7 +78,7 @@ export class SOPMaintenance implements OnInit
             rowData: any[] = [];
         
             components  = {
-            //    buttonCellRenderer: ButtonCellRendererComponent
+                 sopEditButtonRenderer: SopEditButtonRenderer
             };
         
             onRowDoubleClicked(event: any): void 
@@ -88,20 +90,6 @@ export class SOPMaintenance implements OnInit
                 console.log(this.sopDetail);
             };
 
-            onCellContextMenu(event: any): void 
-            {
-                event.event.preventDefault();
-                // this.contextMenuRow = event.data;
-                this.contextMenuX = event.event.clientX;
-                this.contextMenuY = event.event.clientY;
-                this.contextMenuVisible = true;
-            };
-
-            onContextMenuOptionClick(option: string): void 
-            {
-                console.log('Selected context-menu option:', option);
-                this.contextMenuVisible = false;
-            }
         
             
          // ============================================================================== //
@@ -152,16 +140,14 @@ export class SOPMaintenance implements OnInit
 
     }
 
-
+    editSop(sop: any): void 
+    {
+      this.router.navigate(['/sop-maintenance', sop.Id, 'edit']);
+    }
+    
     closeModal(): void
     {
        this.showSOPModal = false;
     }
 
-    // When user clicks outside of the context menu, this function will trigger
-    @HostListener('document:click')
-    closeContextMenu(): void 
-    {
-       this.contextMenuVisible = false;
-    }
 }

@@ -16,7 +16,6 @@
                   [animateRows]="true"
                   [rowSelection]="'single'"
                   [suppressContextMenu]="true"
-                  (cellContextMenu)="onCellContextMenu($event)"
                   (rowDoubleClicked)="onRowDoubleClicked($event)">      
             </ag-grid-angular>
          </div>
@@ -24,21 +23,6 @@
     </div>
 </div>
 
-@if (contextMenuVisible) {
-  <div
-    class="sop-context-menu"
-    (click)="$event.stopPropagation()"
-    [style.left.px]="contextMenuX"
-    [style.top.px]="contextMenuY">
-    <button
-    *ngFor="let menu of contextMenuOptions"
-    type="button"
-    class="sop-context-menu-option"
-    (click)="onContextMenuOptionClick(menu)"
-    role="menuitem">
-    {{ menu }}
-    </button>
-  </div>
-}
+
 
 <app-new-sop-modal [show]="showSOPModal" [sopDetail]="sopDetail" (close)="closeModal()"></app-new-sop-modal>
