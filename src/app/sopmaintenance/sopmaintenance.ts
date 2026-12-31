@@ -1,18 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { UserService } from '../services/user.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { AgGridModule } from 'ag-grid-angular';
 import { NavMenu } from '../shared/nav-menu/nav-menu';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { SopService } from '../services/sop.service';
-import { formatDate } from '@angular/common';
+import { formatDate, NgForOf } from '@angular/common';
 import { Router } from '@angular/router';
 import { NewSopModal } from '../modals/new-sop-modal/new-sop-modal';
 import { ButtonCellRendererComponent } from '../utils/button-cell-renderer-component/button-cell-renderer-component';
 
 @Component({
   selector: 'app-sopmaintenance',
-  imports: [NavMenu, NgxSpinnerModule, AgGridModule, NewSopModal],
+  imports: [NavMenu, NgxSpinnerModule, AgGridModule, NewSopModal, NgForOf],
   templateUrl: './sopmaintenance.html',
   styleUrl: './sopmaintenance.css'
 })
@@ -22,6 +22,10 @@ export class SOPMaintenance implements OnInit
     userFullName: string = "";
     showSOPModal: boolean = false;
     sopDetail: any;
+    contextMenuVisible = false;
+    contextMenuX = 0;
+    contextMenuY = 0;
+    contextMenuOptions: string[] = ['Edit', 'Add Steps', 'Delete'];
 
            // ======================= SOP Maintenance Grid ================================= // 
            columnDefs = [
@@ -75,12 +79,22 @@ export class SOPMaintenance implements OnInit
             //    buttonCellRenderer: ButtonCellRendererComponent
             };
         
-            onRowDoubleClicked(event: any): void {
+            onRowDoubleClicked(event: any): void 
+            {
                 this.showSOPModal = true;
                 this.sopDetail = event.data;
                 // this.incidentDetail = event.data;
                 console.log(this.showSOPModal);
                 console.log(this.sopDetail);
+            };
+
+            onCellContextMenu(event: any): void 
+            {
+                event.event.preventDefault();
+                // this.contextMenuRow = event.data;
+                this.contextMenuX = event.event.clientX;
+                this.contextMenuY = event.event.clientY;
+                this.contextMenuVisible = true;
             }
         
             
@@ -136,5 +150,12 @@ export class SOPMaintenance implements OnInit
     closeModal(): void
     {
        this.showSOPModal = false;
+    }
+
+    // When user clicks outside of the context menu, this function will trigger
+    @HostListener('document:click')
+    closeContextMenu(): void 
+    {
+       this.contextMenuVisible = false;
     }
 }

@@ -4,7 +4,7 @@
     <div class="main-content">
         <div class="ag-grid-content">
             <h2>SOP Maintenance</h2>
-            <div class="ag-grid full-width-grid">
+            <div class="ag-grid full-width-grid" (contextmenu)="$event.preventDefault()">
             <ag-grid-angular
                   style="width: 100%; height:100%;"
                   class="ag-theme-alpine"
@@ -15,6 +15,8 @@
                   [context]="{ componentParent: this }"
                   [animateRows]="true"
                   [rowSelection]="'single'"
+                  [suppressContextMenu]="true"
+                  (cellContextMenu)="onCellContextMenu($event)"
                   (rowDoubleClicked)="onRowDoubleClicked($event)">      
             </ag-grid-angular>
          </div>
@@ -22,5 +24,20 @@
     </div>
 </div>
 
+@if (contextMenuVisible) {
+  <div
+    class="sop-context-menu"
+    (click)="$event.stopPropagation()"
+    [style.left.px]="contextMenuX"
+    [style.top.px]="contextMenuY">
+    <button
+    *ngFor="let title of contextMenuOptions"
+    type="button"
+    class="sop-context-menu-option"
+    role="menuitem">
+    {{ title }}
+    </button>
+  </div>
+}
 
 <app-new-sop-modal [show]="showSOPModal" [sopDetail]="sopDetail" (close)="closeModal()"></app-new-sop-modal>
