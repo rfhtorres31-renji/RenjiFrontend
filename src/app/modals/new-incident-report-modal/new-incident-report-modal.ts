@@ -31,6 +31,7 @@ export class NewIncidentReportModal implements OnInit, OnChanges{
     this.close.emit(); // This will send signal to its callback function counterpart on the parents component (closeModal()) to run
   }
   
+  
   // reset the form whenever the show property changes
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['show'] && this.myForm) {

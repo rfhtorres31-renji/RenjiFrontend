@@ -1,0 +1,16 @@
+<div class="modal-wrapper" *ngIf="show">
+   <div class="modal-content">
+      <div class="header">
+        <span>{{sopDetail.Title}}</span>
+        <button type="button" (click)="onClose()">
+            <mat-icon style="font-size: 20px;">close</mat-icon>
+        </button>
+      </div>
+      <div class="details">
+         <div class="detail-field" *ngFor="let step of sopDetail.Steps ">
+            <span>Step {{step.StepNo}}</span>
+            <span id="detail-content">{{step.Description}}</span>
+         </div>
+      </div>
+   </div>
+</div>

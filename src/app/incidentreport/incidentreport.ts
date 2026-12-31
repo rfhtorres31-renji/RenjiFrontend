@@ -18,7 +18,6 @@ import { HttpService } from '../services/http.service';
   styleUrl: './incidentreport.css'
 })
 export class IncidentReport {
-
     
     userFullName: string = "";
     showModal2: boolean = false;

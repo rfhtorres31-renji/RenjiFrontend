@@ -5,26 +5,61 @@ import { AgGridModule } from 'ag-grid-angular';
 import { NavMenu } from '../shared/nav-menu/nav-menu';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { SopService } from '../services/sop.service';
+import { formatDate } from '@angular/common';
+import { Router } from '@angular/router';
+import { NewSopModal } from '../modals/new-sop-modal/new-sop-modal';
+import { ButtonCellRendererComponent } from '../utils/button-cell-renderer-component/button-cell-renderer-component';
 
 @Component({
   selector: 'app-sopmaintenance',
-  imports: [NavMenu, NgxSpinnerModule, AgGridModule],
+  imports: [NavMenu, NgxSpinnerModule, AgGridModule, NewSopModal],
   templateUrl: './sopmaintenance.html',
   styleUrl: './sopmaintenance.css'
 })
-export class SOPMaintenance implements OnInit {
-    isSideMenuOpen = false;
+export class SOPMaintenance implements OnInit 
+{
+    isSideMenuOpen: boolean = false;
     userFullName: string = "";
-
+    showSOPModal: boolean = false;
+    sopDetail: any;
 
            // ======================= SOP Maintenance Grid ================================= // 
            columnDefs = [
-              { field: 'Id', headerName: 'Id', sortable: true, filter: true },
-              { field: 'Title', headerName: 'Title', sortable: true, filter: true, width: 500 },
-              { field: 'Hazards', headerName: 'Hazards', sortable: true, filter: true },
-              { field: 'Created At', headerName: 'CreatedAt', sortable: true, filter: true },
-              { field: 'Update At', headerName: 'UpdatedAt', sortable: true, filter: true },
-              //{headerName: 'Action', cellRenderer: 'buttonCellRenderer'}
+              { field: 'Id', 
+                headerName: 'Id', 
+                sortable: true, 
+                filter: true, 
+                width: 70 
+              },
+              { field: 'Title', 
+                headerName: 'Title', 
+                sortable: true, 
+                filter: true, 
+                width: 500 
+              },
+              { field: 'Hazards', 
+                headerName: 'Hazards', 
+                sortable: true, 
+                filter: true 
+              },
+              { field: 'AccidentType', 
+                headerName: 'Accident Type', 
+                sortable: true, 
+                filter: true 
+              },
+              { field: 'CreatedAt', 
+                headerName: 'Created At', 
+                sortable: true, 
+                filter: true, 
+                valueFormatter: (params: any) => params.value ? formatDate(params.value, 'MMM d, y h:mm a', 'en-US') : ''  
+              },
+              { field: 'UpdatedAt', 
+                headerName: 'Updated At', 
+                sortable: true, 
+                filter: true 
+              },
+              // {headerName: 'Action', 
+              // cellRenderer: 'buttonCellRenderer'}
            ]
            
             defaultColDef = {
@@ -41,9 +76,11 @@ export class SOPMaintenance implements OnInit {
             };
         
             onRowDoubleClicked(event: any): void {
-                // this.showModal3 = true;
+                this.showSOPModal = true;
+                this.sopDetail = event.data;
                 // this.incidentDetail = event.data;
-                // console.log(this.incidentDetail);
+                console.log(this.showSOPModal);
+                console.log(this.sopDetail);
             }
         
             
@@ -51,6 +88,7 @@ export class SOPMaintenance implements OnInit {
 
     constructor(private userService: UserService,
                 private sopService: SopService,
+                private router: Router,
                 private spinner: NgxSpinnerService,
     ){}
 
@@ -70,21 +108,33 @@ export class SOPMaintenance implements OnInit {
         this.sopService.retrieveSOP().subscribe(
           {
             next: (response) =>
-            {
-
-                    console.log(response);
-      
+            {   
+                console.log('SOP response:', response);
+                console.log('details is array:', Array.isArray(response.details));
+                console.log('details:', response.details);
+                if(Array.isArray(response.details))
+                {  
+                   this.rowData = response.details;
+                   console.log(response.details);
+                }
 
             },
-
             error: (err) =>
             {
-                console.error(err);
+               console.error(err);
+               if(err.status == 401)
+               {
+                 this.router.navigate(['login']);
+               }
             }
           }  
         );
-       
-    
 
+    }
+
+
+    closeModal(): void
+    {
+       this.showSOPModal = false;
     }
 }

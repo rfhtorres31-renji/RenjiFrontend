@@ -34,6 +34,16 @@
   flex-direction: column;
 }
 
+::ng-deep .ag-header-cell-label {
+  justify-content: center;
+}
+
 .ag-grid-content h2 {
     text-align: center;
+}
+
+.full-width-grid {
+  width: 100%;
+  flex: 1;
+  min-height: 300px;
 }

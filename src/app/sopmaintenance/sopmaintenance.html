@@ -14,10 +14,13 @@
                   [components]="components"
                   [context]="{ componentParent: this }"
                   [animateRows]="true"
-                  [rowSelection]="'single'">
-                  <!-- (rowDoubleClicked)="onRowDoubleClicked($event)"> -->
+                  [rowSelection]="'single'"
+                  (rowDoubleClicked)="onRowDoubleClicked($event)">      
             </ag-grid-angular>
          </div>
         </div>
     </div>
 </div>
+
+
+<app-new-sop-modal [show]="showSOPModal" [sopDetail]="sopDetail" (close)="closeModal()"></app-new-sop-modal>
