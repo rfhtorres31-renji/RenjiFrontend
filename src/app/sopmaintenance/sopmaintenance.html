@@ -31,11 +31,12 @@
     [style.left.px]="contextMenuX"
     [style.top.px]="contextMenuY">
     <button
-    *ngFor="let title of contextMenuOptions"
+    *ngFor="let menu of contextMenuOptions"
     type="button"
     class="sop-context-menu-option"
+    (click)="onContextMenuOptionClick(menu)"
     role="menuitem">
-    {{ title }}
+    {{ menu }}
     </button>
   </div>
 }

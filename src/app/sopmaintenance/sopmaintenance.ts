@@ -95,6 +95,12 @@ export class SOPMaintenance implements OnInit
                 this.contextMenuX = event.event.clientX;
                 this.contextMenuY = event.event.clientY;
                 this.contextMenuVisible = true;
+            };
+
+            onContextMenuOptionClick(option: string): void 
+            {
+                console.log('Selected context-menu option:', option);
+                this.contextMenuVisible = false;
             }
         
             
