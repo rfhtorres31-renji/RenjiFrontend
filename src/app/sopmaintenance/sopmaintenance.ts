@@ -19,7 +19,7 @@ import { SopEditButtonRenderer } from '../utils/sop-edit-button-renderer/sop-edi
 })
 export class SOPMaintenance implements OnInit 
 {
-    isSideMenuOpen: boolean = false;
+    isSideMenuOpen = sessionStorage.getItem('isSideMenuOpen') === 'true';
     userFullName: string = "";
     showSOPModal: boolean = false;
     sopDetail: any;
@@ -106,6 +106,7 @@ export class SOPMaintenance implements OnInit
 
 
     loadData(): void {
+        this.spinner.show();
 
         this.userService.userName$.subscribe(name => {
               this.userFullName = name?.toUpperCase() ?? "";
@@ -120,9 +121,11 @@ export class SOPMaintenance implements OnInit
                 console.log('SOP response:', response);
                 console.log('details is array:', Array.isArray(response.details));
                 console.log('details:', response.details);
+
                 if(Array.isArray(response.details))
                 {  
                    this.rowData = response.details;
+                   this.spinner.hide();
                    console.log(response.details);
                 }
 
@@ -131,7 +134,8 @@ export class SOPMaintenance implements OnInit
             {
                console.error(err);
                if(err.status == 401)
-               {
+               { 
+                 this.spinner.hide();
                  this.router.navigate(['login']);
                }
             }
@@ -149,6 +153,11 @@ export class SOPMaintenance implements OnInit
     closeModal(): void
     {
        this.showSOPModal = false;
+    }
+
+    onSideMenuToggled(isOpen: boolean): void {
+      this.isSideMenuOpen = isOpen;
+      sessionStorage.setItem('isSideMenuOpen', String(isOpen));
     }
 
 }

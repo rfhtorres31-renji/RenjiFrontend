@@ -19,6 +19,9 @@
   left: 0;
   transform: translateX(0);
   opacity: 1;
+}
+
+.side-bar.animate {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 

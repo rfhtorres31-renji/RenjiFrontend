@@ -3,12 +3,61 @@
     class="sidebar"
     [userFullName]="userFullName"
     [isSideMenuOpen]="isSideMenuOpen"
-    (sideMenuToggled)="isSideMenuOpen = $event">
+    (sideMenuToggled)="onSideMenuToggled($event)">
   </app-nav-menu>
-
+  <ngx-spinner type="ball-scale-multiple"></ngx-spinner>
   <div class="main-content">
     <div class="edit-content">
+    <form #sopForm="ngForm" class="edit-form" (ngSubmit)="onSubmit(sopForm)">
+        <div class="edit-columns">
+        <section class="edit-panel">
+            <h2 class="panel-heading">SOP Details</h2>
 
+            <div class="form-field">
+            <label for="sop-title">Title</label>
+            <input id="sop-title" name="title" type="text"
+                    [(ngModel)]="sopDetail.Title">
+            </div>
+
+            <div class="form-field">
+            <label for="sop-hazards">Hazards</label>
+            <textarea id="sop-hazards" name="hazards" rows="4"
+                        [(ngModel)]="sopDetail.Hazards"></textarea>
+            </div>
+
+            <div class="form-field">
+            <label for="sop-accident-type">Accident Type</label>
+            <select id="sop-accident-type"
+                    name="accidentType"
+                    [(ngModel)]="sopDetail.AccidentType">
+            <option value="" disabled>Select Accident Type</option>
+            <option *ngFor="let accident of accidentTypes" [ngValue]="accident.Name">
+                {{ accident.Name }}
+            </option>
+            </select>
+            </div>
+        </section>
+
+        <section class="edit-panel steps-panel">
+            <h2 class="panel-heading">SOP Steps</h2>
+
+            <div class="steps-scroll">
+            <div class="form-field" *ngFor="let step of sopDetail.Steps; let i = index">
+                <label [for]="'step-description-' + i">Step {{ step.StepNo }}</label>
+                <textarea [id]="'step-description-' + i"
+                        [name]="'stepDescription' + i"
+                        rows="3"
+                        [(ngModel)]="step.Description"></textarea>
+            </div>
+            </div>
+        </section>
+        </div>
+
+        <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="onCancel()">Cancel</button>
+        <button type="submit" class="submit-button">Update</button>
+        </div>
+    </form>
     </div>
   </div>
 </div>

@@ -1,5 +1,5 @@
 <div class="top-bar">
-  <div class="side-bar" [class.hide]="!isSideMenuOpen">
+<div class="side-bar" [class.hide]="!isSideMenuOpen" [class.animate]="animateSidebar" (transitionend)="onSidebarTransitionEnd($event)">>
     <div class="side-bar-content">
       <div class="menu-item">
         <button type="button" (click)="goToDashboard()">

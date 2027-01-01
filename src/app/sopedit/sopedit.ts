@@ -1,24 +1,39 @@
 import { Component, OnInit } from '@angular/core';
 import { NavMenu } from '../shared/nav-menu/nav-menu';
 import { UserService } from '../services/user.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SopService } from '../services/sop.service';
+import { NgxSpinnerService, NgxSpinnerModule } from 'ngx-spinner';
+import { FormsModule, NgForm } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { ReportsService } from '../services/reports.service';
+import { AccidentTypes } from '../interfaces/report';
 
 @Component({
   selector: 'app-sopedit',
-  imports: [NavMenu],
+  imports: [NavMenu, NgxSpinnerModule, FormsModule, CommonModule],
   templateUrl: './sopedit.html',
   styleUrl: './sopedit.css'
 })
 export class Sopedit implements OnInit
 {
-  isSideMenuOpen: boolean = false;
+  isSideMenuOpen = sessionStorage.getItem('isSideMenuOpen') === 'true';
   userFullName: string = '';
   id!: number;
+  sopDetail: any = 
+  {
+    Title: '',
+    Hazards: '',
+    AccidentType: '',
+  };
+  accidentTypes!: AccidentTypes[];
 
   constructor(private userService: UserService,
               private sopService: SopService,
-              private route: ActivatedRoute
+              private reportsService: ReportsService,
+              private route: ActivatedRoute,
+              private router: Router,
+              private spinner: NgxSpinnerService
   )
   {
 
@@ -27,11 +42,14 @@ export class Sopedit implements OnInit
   ngOnInit(): void 
   { 
      this.loadData();
+     console.log("test");
   }
 
 
   loadData() : void
-  {   
+  {     
+        this.spinner.show();
+
         this.userService.userName$.subscribe(name => {
               this.userFullName = name?.toUpperCase() ?? "";
         });
@@ -39,22 +57,57 @@ export class Sopedit implements OnInit
         this.route.paramMap.subscribe(params => {
             this.id = Number(params.get('id'));
         });
-        
-        console.log(this.id);
-        this.sopService.retrieveSOPEdit(this.id).subscribe(
-          { 
-            
-            next: (response) =>
+
+        this.reportsService.getAccidentTypes().subscribe(
+          {
+            next: (res) =>
             {
-              console.log(this.id);
-              console.log(response);
+                this.accidentTypes = res.details;
+                console.log(this.accidentTypes);
             },
+
             error: (err) =>
             {
 
             }
           }
         )
+
+        console.log(this.id);
+        this.sopService.retrieveSOPEdit(this.id).subscribe(
+          { 
+            next: (response) =>
+            {
+              console.log(this.id);
+              console.log(response);
+              this.sopDetail.Title = response.details.Title;
+              this.sopDetail.Hazards = response.details.Hazards;
+              this.sopDetail.AccidentType = response.details.AccidentType;
+              this.sopDetail.Steps = response.details.Steps ?? [];
+              this.spinner.hide();
+            },
+            error: (err) =>
+            {
+              console.error(err);
+              this.spinner.hide();
+            }
+          }
+        )
+  }
+
+  onSideMenuToggled(isOpen: boolean): void {
+      this.isSideMenuOpen = isOpen;
+      sessionStorage.setItem('isSideMenuOpen', String(isOpen));
+  }
+
+  onCancel(): void
+  {
+    this.router.navigate(['sop-maintenance']);
+  }
+
+  onSubmit(form: NgForm): void 
+  {
+     console.log(form);
   }
   
 

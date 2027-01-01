@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, afterNextRender, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
@@ -16,8 +16,15 @@ export class NavMenu {
   isMenuOpen: boolean = true;
   @Input() isSideMenuOpen = false;
   @Output() sideMenuToggled = new EventEmitter<boolean>();
+  animateSidebar = false;
+  private pendingNavigation: string[] | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) 
+  {
+      afterNextRender(() => {
+        this.animateSidebar = true;
+      });
+  }
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
@@ -28,28 +35,57 @@ export class NavMenu {
     this.sideMenuToggled.emit(this.isSideMenuOpen);
   }
 
-  logout(): void {
-    localStorage.removeItem('token');
-    this.router.navigate(['/login']);
-  }
-
   goToDashboard(): void {
-      this.router.navigate(['dashboard']);
+    this.navigateAfterSidebarCloses(['dashboard']);
   }
 
   goToIncidentReport(): void {
-      this.router.navigate(['incident-report']);
+    this.navigateAfterSidebarCloses(['incident-report']);
   }
 
   goToActionPlan(): void {
-      this.router.navigate(['actionplan']);
+    this.navigateAfterSidebarCloses(['actionplan']);
   }
 
   goToActionPlanDashboard(): void {
-    this.router.navigate(['actionplan-dashboard']);
+    this.navigateAfterSidebarCloses(['actionplan-dashboard']);
   }
 
   goToSOPMaintenance(): void {
-    this.router.navigate(['sop-maintenance']);
+    this.navigateAfterSidebarCloses(['sop-maintenance']);
   }
+
+  logout(): void {
+    localStorage.removeItem('token');
+    this.navigateAfterSidebarCloses(['/login']);
+  }
+
+  private navigateAfterSidebarCloses(commands: string[]): void {
+    if (!this.isSideMenuOpen) {
+      sessionStorage.setItem('isSideMenuOpen', 'false');
+      void this.router.navigate(commands);
+      return;
+    }
+
+    this.pendingNavigation = commands;
+    this.isSideMenuOpen = false;
+    this.sideMenuToggled.emit(false);
+    sessionStorage.setItem('isSideMenuOpen', 'false');
+  }
+
+  onSidebarTransitionEnd(event: TransitionEvent): void {
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== 'transform' ||
+      !this.pendingNavigation
+    ) {
+      return;
+    }
+
+    const destination = this.pendingNavigation;
+    this.pendingNavigation = null;
+    void this.router.navigate(destination);
+  }
+
+
 }
