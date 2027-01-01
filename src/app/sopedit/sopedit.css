@@ -1,0 +1,36 @@
+.main-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.main-content {
+  box-sizing: border-box;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f0f0f0;
+  transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+.main-wrapper.side-menu-open .main-content {
+  width: calc(100% - 250px);
+  margin-left: 250px;
+}
+
+.edit-content {
+  box-sizing: border-box;
+  width: min(100%, 1200px);
+  min-height: 500px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+

@@ -1,0 +1,14 @@
+<div class="main-wrapper" [class.side-menu-open]="isSideMenuOpen">
+  <app-nav-menu
+    class="sidebar"
+    [userFullName]="userFullName"
+    [isSideMenuOpen]="isSideMenuOpen"
+    (sideMenuToggled)="isSideMenuOpen = $event">
+  </app-nav-menu>
+
+  <div class="main-content">
+    <div class="edit-content">
+
+    </div>
+  </div>
+</div>

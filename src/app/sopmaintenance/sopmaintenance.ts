@@ -141,8 +141,9 @@ export class SOPMaintenance implements OnInit
     }
 
     editSop(sop: any): void 
-    {
-      this.router.navigate(['/sop-maintenance', sop.Id, 'edit']);
+    { 
+      console.log(sop);
+      this.router.navigate(['/sop-edit', sop.Id]);
     }
     
     closeModal(): void

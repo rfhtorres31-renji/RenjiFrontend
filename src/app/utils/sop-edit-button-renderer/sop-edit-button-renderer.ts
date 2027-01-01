@@ -21,5 +21,7 @@ export class SopEditButtonRenderer
 
   onClick(): void {
     this.params.context.componentParent.editSop(this.params.data);
+    console.log(this.params.data);
   }
 }
+

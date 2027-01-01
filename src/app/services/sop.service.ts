@@ -14,14 +14,23 @@ export class SopService
 
   constructor(private http: HttpClient) {}
 
-  retrieveSOP() : Observable<ApiResponse<ReferencePlans[]>> 
+  retrieveSOP() : Observable<ApiResponse<any>> 
   {
 
       const headers = new HttpHeaders({
             'Content-Type': 'application/json'
       });
 
-      return this.http.get<ApiResponse<ReferencePlans[]>>(this.apiURL + "/sop-maintenance/get", {headers});
+      return this.http.get<ApiResponse<any>>(this.apiURL + "/sop-maintenance/get?type=1", {headers});
   }
 
+  retrieveSOPEdit(id:number) : Observable<ApiResponse<any>> 
+  {
+
+      const headers = new HttpHeaders({
+            'Content-Type': 'application/json'
+      });
+
+      return this.http.get<ApiResponse<any>>(this.apiURL + `/sop-maintenance/get?type=2&id=${id}`, {headers});
+  }
 }

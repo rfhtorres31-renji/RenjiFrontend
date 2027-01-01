@@ -6,6 +6,7 @@ import { Actionplan } from './actionplan/actionplan';
 import { Actionplandashboard } from './actionplandashboard/actionplandashboard';
 import { IncidentReport } from './incidentreport/incidentreport';
 import { SOPMaintenance } from './sopmaintenance/sopmaintenance';
+import { Sopedit } from './sopedit/sopedit';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -16,4 +17,5 @@ export const routes: Routes = [
     {path: 'actionplan-dashboard', component: Actionplandashboard},
     {path: 'incident-report', component: IncidentReport},
     {path: 'sop-maintenance', component: SOPMaintenance},
+    { path: 'sop-edit/:id', component: Sopedit },
 ];
