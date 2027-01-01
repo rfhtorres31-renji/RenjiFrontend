@@ -69,7 +69,7 @@ export class Sopedit implements OnInit
 
             error: (err) =>
             {
-
+                console.error(err);
             }
           }
         )
@@ -136,19 +136,37 @@ export class Sopedit implements OnInit
   }
 
   onSubmit(form: NgForm): void 
-  {  
+  {   
+      this.spinner.show();
+
       if (form.invalid) {
         form.control.markAllAsTouched();
-        console.log("Form Error");
+        this.spinner.hide();
         return;
       }
       
-      const updatedSop = {
-        Id: this.id,
-        ...this.sopDetail
-      };
-
-      console.log(updatedSop);
+      const updatedSop = { Id: this.id,
+                           ...this.sopDetail
+                         };
+      
+      this.sopService.sopUpdate(updatedSop).subscribe(
+        {
+          next: (res) =>
+          {  
+             this.spinner.hide();
+          },
+          error: (err) => 
+          {  
+             this.spinner.hide();
+             console.error(err);
+             // if unauthorize
+            if (err.status == 401) 
+            {
+              this.router.navigate(['login']);
+            }
+          }
+        }
+      )
   }
   
 

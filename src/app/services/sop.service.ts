@@ -33,4 +33,13 @@ export class SopService
 
       return this.http.get<ApiResponse<any>>(this.apiURL + `/sop-maintenance/get?type=2&id=${id}`, {headers});
   }
+
+  sopUpdate(data: any) : Observable<ApiResponse<any>>
+  {
+      const headers = new HttpHeaders({
+            'Content-Type': 'application/json'
+      });
+
+      return this.http.put<ApiResponse<any>>(this.apiURL + `/sop-maintenance/put`, data, {headers});
+  }
 }
