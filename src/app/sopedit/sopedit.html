@@ -47,9 +47,27 @@
                 <textarea [id]="'step-description-' + i"
                         [name]="'stepDescription' + i"
                         rows="3"
-                        [(ngModel)]="step.Description"></textarea>
+                        [(ngModel)]="step.Description"
+                        required
+                        #stepDescription="ngModel">
+                </textarea>
+                <div
+                    class="field-error"
+                    *ngIf="stepDescription.invalid && stepDescription.touched">
+                    Please enter a description for this step.
+                </div>
+                <button
+                    *ngIf="isNewStep(step)"
+                    type="button"
+                    class="delete-step-button"
+                    (click)="removeNewStep(i)">
+                    Remove
+                </button>
             </div>
             </div>
+              <button type="button" class="add-step-button" (click)="addStep()">
+                + Add Step
+            </button>
         </section>
         </div>
 

@@ -27,6 +27,7 @@ export class Sopedit implements OnInit
     AccidentType: '',
   };
   accidentTypes!: AccidentTypes[];
+  private readonly addedSteps = new WeakSet<object>();
 
   constructor(private userService: UserService,
               private sopService: SopService,
@@ -105,9 +106,49 @@ export class Sopedit implements OnInit
     this.router.navigate(['sop-maintenance']);
   }
 
+  addStep(): void {
+    const steps = this.sopDetail.Steps ?? [];
+    const nextStepNo =
+      steps.reduce((max: number, step: any) => Math.max(max, Number(step.StepNo) || 0), 0) + 1;
+
+    const newStep = { StepNo: nextStepNo, Description: '' };
+    this.addedSteps.add(newStep);
+    this.sopDetail.Steps = [...steps, newStep];
+  }
+
+  isNewStep(step: object): boolean {
+    return this.addedSteps.has(step);
+  }
+
+  removeNewStep(index: number): void {
+    const steps = this.sopDetail.Steps;
+    const step = steps?.[index];
+
+    if (!step || !this.addedSteps.has(step)) {
+      return;
+    }
+
+    this.addedSteps.delete(step);
+    steps.splice(index, 1);
+    steps.forEach((item: any, i: number) => {
+      item.StepNo = i + 1;
+    });
+  }
+
   onSubmit(form: NgForm): void 
-  {
-     console.log(form);
+  {  
+      if (form.invalid) {
+        form.control.markAllAsTouched();
+        console.log("Form Error");
+        return;
+      }
+      
+      const updatedSop = {
+        Id: this.id,
+        ...this.sopDetail
+      };
+
+      console.log(updatedSop);
   }
   
 

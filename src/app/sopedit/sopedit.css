@@ -172,3 +172,46 @@
   overscroll-behavior: contain;
   padding-right: 8px;
 }
+
+.add-step-button {
+  flex: 0 0 auto;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px dashed #93c5fd;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-step-button:hover {
+  background: #dbeafe;
+}
+
+.delete-step-button {
+  align-self: flex-end;
+  margin-top: 8px;
+  padding: 7px 8px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background: #fff1f2;
+  color: #b91c1c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-step-button:hover {
+  background: #ffe4e6;
+}
+
+.delete-step-button:focus-visible {
+  outline: 2px solid #fda4af;
+  outline-offset: 2px;
+}
+
+.field-error {
+  color: #dc2626;
+}
